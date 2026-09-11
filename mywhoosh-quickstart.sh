@@ -19,11 +19,10 @@ if [ ! -f "$PROTON_PATH" ]; then
 fi
 
 # Ensure Bluetooth DLLs are renamed (prevents WinRT/Bluetooth crash)
-BT_DIR="$GAME_DIR/MyWhoosh/Content/Libraries/Win64"
+BT_DIR="$GAME_DIR/MyWhoosh/Binaries/Win64"
 if [ -f "$BT_DIR/WindowsConnectivity.dll" ]; then
     echo "Renaming Bluetooth DLLs to prevent WinRT crash..."
     mv "$BT_DIR/WindowsConnectivity.dll" "$BT_DIR/WindowsConnectivity.dll.bak"
-    mv "$BT_DIR/WindowsConnectivity10.dll" "$BT_DIR/WindowsConnectivity10.dll.bak"
     mv "$BT_DIR/WindowsConnectivity.pdb" "$BT_DIR/WindowsConnectivity.pdb.bak" 2>/dev/null
 fi
 

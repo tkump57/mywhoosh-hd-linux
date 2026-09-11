@@ -77,11 +77,12 @@ MyWhoosh bundles `WindowsConnectivity.dll` — a .NET assembly that depends on t
 **The fix:** rename the Bluetooth DLLs so the game skips loading them:
 
 ```bash
-cd ~/mywhoosh/MyWhoosh/Content/Libraries/Win64
+cd ~/mywhoosh/MyWhoosh/Binaries/Win64
 mv WindowsConnectivity.dll WindowsConnectivity.dll.bak
-mv WindowsConnectivity10.dll WindowsConnectivity10.dll.bak
-mv WindowsConnectivity.pdb WindowsConnectivity.pdb.bak 2>/dev/null
+mv WindowsConnectivity.pdb WindowsConnectivity.pdb.bak
 ```
+
+*Note: WindowsConnectivity10.dll no longer ships in current builds.*
 
 This is safe because trainer/HR pairing goes through the MyWhoosh Link phone app anyway (see Step 6).
 
@@ -115,10 +116,10 @@ PROTON_DIR="$HOME/.steam/debian-installation/compatibilitytools.d"
 PROTON_PATH="$PROTON_DIR/GE-Proton11-3/proton"
 
 # Rename Bluetooth DLLs if needed
-BT_DIR="$GAME_DIR/MyWhoosh/Content/Libraries/Win64"
+BT_DIR="$GAME_DIR/MyWhoosh/Binaries/Win64"
 if [ -f "$BT_DIR/WindowsConnectivity.dll" ]; then
     mv "$BT_DIR/WindowsConnectivity.dll" "$BT_DIR/WindowsConnectivity.dll.bak"
-    mv "$BT_DIR/WindowsConnectivity10.dll" "$BT_DIR/WindowsConnectivity10.dll.bak"
+    mv "$BT_DIR/WindowsConnectivity.pdb" "$BT_DIR/WindowsConnectivity.pdb.bak"
 fi
 
 cd "$GAME_DIR"

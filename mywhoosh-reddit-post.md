@@ -35,9 +35,9 @@ unzip /path/to/MyWhoosh*.Msix
 The game bundles `WindowsConnectivity.dll` which tries to load WinRT Bluetooth APIs that Wine/Proton doesn't have. Crashes at startup with a `TypeLoadException`. Fix is dead simple — rename them:
 
 ```bash
-cd ~/mywhoosh/MyWhoosh/Content/Libraries/Win64
+cd ~/mywhoosh/MyWhoosh/Binaries/Win64
 mv WindowsConnectivity.dll WindowsConnectivity.dll.bak
-mv WindowsConnectivity10.dll WindowsConnectivity10.dll.bak
+mv WindowsConnectivity.pdb WindowsConnectivity.pdb.bak
 ```
 
 Safe because you won't be using PC Bluetooth anyway (see step 6).
